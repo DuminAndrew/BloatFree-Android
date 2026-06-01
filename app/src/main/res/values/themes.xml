@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Base theme. The Compose UI applies the real Material3 colors at runtime
+        (incl. dynamic color on Android 12+). This XML theme only needs to be a
+        valid Material3 parent so the splash/window looks correct before Compose
+        takes over.
+    -->
+    <style name="Theme.BloatFree" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

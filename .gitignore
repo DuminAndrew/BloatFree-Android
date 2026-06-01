@@ -1,0 +1,31 @@
+# Built application files / artifacts
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local configuration (SDK path, signing) — must never be committed
+local.properties
+
+# Secrets
+secrets.env
+*.keystore
+*.jks
+keystore.properties
+
+# Logs
+*.log
