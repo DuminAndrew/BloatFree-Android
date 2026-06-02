@@ -32,27 +32,19 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      # Installs Gradle 8.9 (so the `gradle` command is available to regenerate
-      # the wrapper jar, which is not committed) and enables build/dependency
-      # caching for subsequent runs.
+      # Installs Gradle 8.9 (matching gradle-wrapper.properties) on PATH and
+      # enables build/dependency caching. The build runs via this `gradle`
+      # directly, since gradle-wrapper.jar is not committed.
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
           cache-read-only: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/master' }}
 
-      # gradle-wrapper.jar is intentionally not committed; regenerate it here so
-      # the ./gradlew launcher scripts work for the rest of the build.
-      - name: Generate Gradle wrapper
-        run: gradle wrapper --gradle-version 8.9 --distribution-type bin
-
-      - name: Make gradlew executable
-        run: chmod +x ./gradlew
-
       # Single invocation with --continue so ktlint, detekt, unit tests and the
-      # debug assembly all report their failures in one run.
+      # debug assembly all report their findings in one run.
       - name: Lint, test & assemble
-        run: ./gradlew ktlintCheck detekt testDebugUnitTest assembleDebug --continue --stacktrace
+        run: gradle ktlintCheck detekt testDebugUnitTest assembleDebug --continue --stacktrace
 
       - name: Upload debug APK
         if: success()
