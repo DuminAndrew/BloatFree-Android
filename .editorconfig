@@ -1,0 +1,36 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{kt,kts}]
+# Follow the official Kotlin coding conventions (matches kotlin.code.style=official).
+ktlint_code_style = ktlint_official
+max_line_length = 120
+ij_kotlin_allow_trailing_comma = true
+ij_kotlin_allow_trailing_comma_on_call_site = true
+
+# The codebase intentionally keeps wildcard-free, explicit imports.
+ktlint_standard_no-wildcard-imports = enabled
+
+# Compose @Composable functions use PascalCase; disable the function-naming
+# rule so it doesn't flag them (detekt handles naming with a Compose exception).
+ktlint_standard_function-naming = disabled
+
+# Allow short class-body comment blocks and trailing commas already used widely.
+ktlint_standard_trailing-comma-on-call-site = enabled
+ktlint_standard_trailing-comma-on-declaration-site = enabled
+
+[*.{yml,yaml,json}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[{gradlew.bat,*.bat}]
+end_of_line = crlf

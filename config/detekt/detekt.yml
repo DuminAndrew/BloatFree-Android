@@ -1,0 +1,85 @@
+# detekt configuration for BloatFree-Android.
+#
+# This file is layered on top of detekt's bundled defaults
+# (buildUponDefaultConfig = true). Only deviations from the defaults are listed
+# here; a handful of noisy or stylistic rules are relaxed so the build stays
+# green and signal-to-noise stays high.
+
+build:
+  maxIssues: 0
+  excludeCorrectable: false
+
+config:
+  validation: true
+  warningsAsErrors: false
+  checkExhaustiveness: false
+
+complexity:
+  active: true
+  LongMethod:
+    active: true
+    threshold: 80
+  LongParameterList:
+    active: true
+    functionThreshold: 8
+    constructorThreshold: 8
+    ignoreDefaultParameters: true
+  CyclomaticComplexMethod:
+    active: true
+    threshold: 18
+  TooManyFunctions:
+    # Compose screens and ViewModels naturally have many small functions.
+    active: false
+  NestedBlockDepth:
+    active: true
+    threshold: 5
+
+style:
+  active: true
+  MagicNumber:
+    # Magic numbers are common and harmless in UI/dimension code.
+    active: false
+  ReturnCount:
+    active: true
+    max: 6
+  MaxLineLength:
+    active: true
+    maxLineLength: 120
+    excludePackageStatements: true
+    excludeImportStatements: true
+  UnusedPrivateMember:
+    active: true
+  ForbiddenComment:
+    # Don't fail the build on TODO/FIXME markers.
+    active: false
+  WildcardImport:
+    active: true
+    excludeImports:
+      - 'java.util.*'
+
+naming:
+  active: true
+  FunctionNaming:
+    active: true
+    # Jetpack Compose @Composable functions are PascalCase by convention.
+    ignoreAnnotated:
+      - 'Composable'
+
+exceptions:
+  active: true
+  TooGenericExceptionCaught:
+    active: false
+  SwallowedException:
+    active: false
+
+coroutines:
+  active: true
+
+comments:
+  active: true
+  UndocumentedPublicClass:
+    active: false
+  UndocumentedPublicFunction:
+    active: false
+  UndocumentedPublicProperty:
+    active: false

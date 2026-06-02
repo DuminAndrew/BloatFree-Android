@@ -3,7 +3,6 @@ package app.bloatfree.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import app.bloatfree.data.AppPackage
 import app.bloatfree.data.CommandResult
 import app.bloatfree.data.PackageRepository
 import app.bloatfree.data.ShizukuManager
@@ -165,25 +164,15 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun recomputeVisible() {
         _uiState.update { state ->
-            val q = state.query.trim().lowercase()
-            val visible = state.allPackages.filter { pkg ->
-                matchesFilter(pkg, state.filter) && matchesQuery(pkg, q)
-            }
-            state.copy(visiblePackages = visible)
+            state.copy(
+                visiblePackages = PackageListFilter.visible(
+                    packages = state.allPackages,
+                    filter = state.filter,
+                    query = state.query,
+                ),
+            )
         }
     }
-
-    private fun matchesFilter(pkg: AppPackage, filter: PackageFilter): Boolean = when (filter) {
-        PackageFilter.ALL -> true
-        PackageFilter.SYSTEM -> pkg.isSystem
-        PackageFilter.BLOAT -> pkg.isBloat
-        PackageFilter.USER -> !pkg.isSystem
-    }
-
-    private fun matchesQuery(pkg: AppPackage, q: String): Boolean =
-        q.isEmpty() ||
-            pkg.label.lowercase().contains(q) ||
-            pkg.packageName.lowercase().contains(q)
 
     private fun postMessage(text: String, isError: Boolean) {
         _uiState.update { it.copy(message = StatusMessage(text, isError)) }

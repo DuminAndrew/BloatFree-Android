@@ -1,5 +1,10 @@
 # BloatFree-Android
 
+[![CI](https://github.com/DuminAndrew/BloatFree-Android/actions/workflows/ci.yml/badge.svg)](https://github.com/DuminAndrew/BloatFree-Android/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)
+
 > On-device **debloater без root** для Android. Безопасно **отключайте** и удаляйте
 > (для пользователя) предустановленный мусор через **Shizuku** — без ПК, без ADB-кабеля
 > при каждом действии, без рутирования.

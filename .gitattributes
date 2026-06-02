@@ -1,0 +1,17 @@
+# Normalize line endings for text files by default.
+* text=auto
+
+# The POSIX Gradle launcher must always use LF endings and stay executable,
+# otherwise it fails on Linux CI runners ("/bin/sh^M: bad interpreter").
+gradlew text eol=lf
+
+# The Windows launcher must keep CRLF endings.
+gradlew.bat text eol=crlf
+
+# Treat the Gradle wrapper jar and other binaries as binary (no EOL munging).
+*.jar binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.keystore binary
+*.jks binary

@@ -23,59 +23,15 @@ data class AppPackage(
 /**
  * Reads the installed-package list and applies bloat / protection heuristics.
  *
- * Heuristics are intentionally conservative and prefix-based. They are *hints*
- * for the UI filter, not authoritative verdicts — the real decision (and the
- * risk) stays with the user.
+ * The actual classification rules live in [BloatHeuristics] (pure, framework-free
+ * and unit-tested). This class only bridges Android's [PackageManager] to those
+ * rules. Heuristics are intentionally conservative and prefix-based: they are
+ * *hints* for the UI filter, not authoritative verdicts — the real decision (and
+ * the risk) stays with the user.
  */
 class PackageRepository(private val context: Context) {
 
     private val pm: PackageManager get() = context.packageManager
-
-    /**
-     * Known bloatware package-name prefixes from common OEMs / pre-installed
-     * apps. Curated from public debloat lists (UAD-NG and similar). Matching is
-     * by `startsWith`, case-insensitive.
-     */
-    private val bloatPrefixes = listOf(
-        // Samsung
-        "com.samsung.android.bixby", "com.samsung.android.app.spage",
-        "com.samsung.android.game", "com.samsung.android.app.tips",
-        "com.samsung.android.bixbyvision", "com.samsung.android.kidsinstaller",
-        // Xiaomi / MIUI
-        "com.miui.analytics", "com.miui.msa", "com.xiaomi.mipicks",
-        "com.miui.player", "com.miui.video", "com.miui.cloudservice",
-        // Facebook / Meta pre-installs (often disable-only stubs)
-        "com.facebook.appmanager", "com.facebook.services",
-        "com.facebook.system", "com.facebook.katana",
-        // Google add-ons frequently considered bloat
-        "com.google.android.apps.tachyon",   // Duo / Meet
-        "com.google.android.googlequicksearchbox",
-        "com.google.android.apps.subscriptions.red", // Google One
-        // Carrier / misc
-        "com.dti.", "com.aura.", "com.ironsource.", "com.appcloud",
-    )
-
-    /**
-     * Packages that are dangerous to disable/remove — telephony, system UI,
-     * core providers, the active launcher, Shizuku itself, and this app.
-     * Anything matching is flagged [AppPackage.isProtected] and the UI warns hard.
-     */
-    private val protectedPrefixes = listOf(
-        "com.android.systemui",
-        "com.android.settings",
-        "com.android.phone",
-        "com.android.server.telecom",
-        "com.android.providers.",       // contacts / settings / media providers
-        "com.android.permissioncontroller",
-        "com.android.shell",
-        "com.google.android.gms",        // Play services
-        "com.google.android.gsf",        // Google services framework
-        "android",                       // framework
-        "com.android.systemui.",
-        "rikka.shizuku",
-        "moe.shizuku",
-        "app.bloatfree",                 // never let the user nuke us
-    )
 
     /**
      * Load all installed packages on the current user, sorted by label.
@@ -96,9 +52,8 @@ class PackageRepository(private val context: Context) {
             (flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0
         val label = runCatching { loadLabel(pm).toString() }
             .getOrDefault(name)
-        val protectedPkg = protectedPrefixes.any { name.startsWith(it, ignoreCase = true) }
-        val bloat = !protectedPkg &&
-            bloatPrefixes.any { name.startsWith(it, ignoreCase = true) }
+        val protectedPkg = BloatHeuristics.isProtected(name)
+        val bloat = BloatHeuristics.isBloat(name)
 
         return AppPackage(
             packageName = name,
