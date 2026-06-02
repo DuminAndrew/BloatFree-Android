@@ -26,6 +26,13 @@ ktlint_standard_function-naming = disabled
 ktlint_standard_trailing-comma-on-call-site = enabled
 ktlint_standard_trailing-comma-on-declaration-site = enabled
 
+# The official style's most aggressive wrapping/blank-line rules are disabled:
+# they force non-idiomatic reformatting of multiline test expressions and
+# function signatures. Every other official rule stays enforced.
+ktlint_standard_multiline-expression-wrapping = disabled
+ktlint_standard_function-signature = disabled
+ktlint_standard_no-empty-first-line-in-class-body = disabled
+
 [*.{yml,yaml,json}]
 indent_size = 2
 
