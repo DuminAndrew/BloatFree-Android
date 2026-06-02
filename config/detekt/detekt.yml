@@ -24,6 +24,9 @@ complexity:
     functionThreshold: 8
     constructorThreshold: 8
     ignoreDefaultParameters: true
+    # Compose screens hoist one lambda per user action, so their parameter lists
+    # are legitimately long; count them by their @Composable annotation instead.
+    ignoreAnnotated: ['Composable']
   CyclomaticComplexMethod:
     active: true
     threshold: 18

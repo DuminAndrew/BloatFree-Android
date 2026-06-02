@@ -159,7 +159,7 @@ class ShizukuManager {
     fun exec(command: List<String>): CommandResult {
         check(_state.value == ShizukuState.READY) { "Shizuku is not ready" }
         val method = newProcessMethod
-            ?: throw IllegalStateException("Shizuku.newProcess is unavailable on this version")
+            ?: error("Shizuku.newProcess is unavailable on this version")
 
         val cmdArray = command.toTypedArray()
         // process is rikka.shizuku.ShizukuRemoteProcess (extends Process).
